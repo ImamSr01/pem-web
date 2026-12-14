@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pempek Selam Wong Kito (WONG KITO) | Pempek &amp; Oleh-Oleh Khas Palembang</title>
+  <meta name="description" content="Pesan pempek asli ikan tenggiri dan oleh-oleh khas Palembang dari Pempek Selam Wong Kito di Depan Masjid Agung, Lubuklinggau.">
+  <link rel="icon" type="image/jpeg" href="asset/logo-wong-kito.jpg">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts: Fraunces (Judul) & Plus Jakarta Sans (Teks Utama) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+  <!-- Navbar Full Layar Liquid Glass (Elemen Kaca 1) -->
+  <header class="navbar-glass sticky-top">
+    <nav class="container-fluid px-3 px-md-4 px-xl-5 d-flex align-items-center justify-content-between" aria-label="Navigasi utama">
+      <a href="#home" class="brand-link" id="btn-logo-home" aria-label="WONG KITO kembali ke Home">
+        <img src="asset/logo-wong-kito.jpg" alt="Logo Pempek Selam Wong Kito" class="brand-logo" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-title">WONG KITO</span>
+          <span class="brand-subtitle">Pempek Selam Khas Palembang</span>
+        </span>
+      </a>
+
+      <!-- Tombol Keranjang: Ikon Saja, Bulat Glass -->
+      <button
+        type="button"
+        class="btn-keranjang-glass"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasKeranjang"
+        aria-controls="offcanvasKeranjang"
+        aria-label="Buka keranjang belanja"
+        id="btn-buka-keranjang"
+      >
+        <i class="bi bi-bag" aria-hidden="true"></i>
+        <span class="badge-jumlah d-none" id="badge-keranjang" aria-live="polite">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Konten Utama (Full Layar / Lebar Penuh) -->
+  <main id="konten-utama" class="main-content">
+    <div class="container-fluid px-3 px-md-4 px-xl-5">
+
+      <!-- =========================================
+           BAGIAN 1: HOME (Hero + Katalog Produk)
+      ========================================== -->
+      <section id="section-home" class="tab-panel" role="tabpanel" aria-labelledby="tab-home">
+
+        <!-- Hero Section: Asimetris dengan Fokus pada Pempek Kapal Selam -->
+        <div class="hero-box">
+          <div class="row align-items-center g-4 g-xl-5">
+            <div class="col-lg-6 col-xl-7">
+              <p class="hero-origin">Pempek Selam Wong Kito, Depan Masjid Agung Lubuklinggau</p>
+              <h1 class="hero-heading">Pempek ikan tenggiri segar dan oleh-oleh khas Palembang, siap pesan ke rumah.</h1>
+              <p class="hero-desc">
+                Pilih langsung varian pempek hangat beserta kuah cuko kental atau buah tangan khas Palembang seperti kemplang panggang, lempok durian, kue maksuba, dan bolu kojo.
+              </p>
+              <div class="hero-actions">
+                <a href="#katalog-pempek" class="btn btn-aksen">Lihat Menu Pempek</a>
+                <button type="button" class="btn btn-sekunder" id="btn-hero-request">Request Menu Khusus</button>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-xl-5">
+              <article class="hero-showcase">
+                <img
+                  src="asset/pempek-kapal-selam.jpg"
+                  alt="Pempek Kapal Selam Wong Kito disajikan dengan kuah cuko dan mentimun"
+                  class="hero-showcase-img"
+                >
+                <div class="hero-showcase-footer">
+                  <div>
+                    <h2 class="hero-showcase-title">Pempek Kapal Selam</h2>
+                    <p class="hero-showcase-meta">Isi telur ayam utuh + kuah cuko &amp; timun</p>
+                  </div>
+                  <div class="text-end">
+                    <span class="hero-showcase-price">Rp 28.000</span>
+                    <button type="button" class="btn btn-aksen btn-sm mt-2 d-block ms-auto" onclick="tambahKeKeranjang(1)">
+                      Pesan Sekarang
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Filter Kategori & Pencarian Kapsul -->
+        <div class="catalog-toolbar" id="katalog-pempek">
+          <div class="row align-items-center g-3">
+            <div class="col-md-7 col-xl-8">
+              <div class="filter-group" role="group" aria-label="Filter kategori produk">
+                <button type="button" class="btn-filter active" data-kategori="semua">Semua Menu</button>
+                <button type="button" class="btn-filter" data-kategori="pempek">Varian Pempek</button>
+                <button type="button" class="btn-filter" data-kategori="oleh-oleh">Oleh-Oleh Palembang</button>
+              </div>
+            </div>
+            <div class="col-md-5 col-xl-4">
+              <label for="input-cari-produk" class="visually-hidden">Cari nama pempek atau oleh-oleh</label>
+              <div class="search-pill">
+                <i class="bi bi-search search-pill-icon" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="input-cari-produk"
+                  class="search-pill-input"
+                  placeholder="Cari pempek atau oleh-oleh..."
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Loading, Error, dan Kosong Katalog -->
+        <div id="status-katalog-loading" class="state-box" role="status">
+          <div class="spinner-border spinner-border-sm me-2" aria-hidden="true"></div>
+          <span>Sedang menyiapkan daftar menu Wong Kito...</span>
+        </div>
+
+        <div id="status-katalog-error" class="state-box state-error d-none" role="alert">
+          <p class="mb-2 fw-semibold">Daftar menu gagal dimuat.</p>
+          <p class="mb-3 small">Silakan muat ulang daftar produk untuk melihat katalog pempek dan oleh-oleh.</p>
+          <button type="button" class="btn btn-aksen btn-sm" id="btn-muat-ulang-menu">Muat Ulang Menu</button>
+        </div>
+
+        <div id="status-katalog-kosong" class="state-box d-none">
+          <p class="mb-2 fw-semibold" id="teks-kosong-judul">Menu yang dicari tidak ditemukan.</p>
+          <p class="mb-3 small">Coba kata kunci lain, atau ajukan pesanan khusus lewat tab Request.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <button type="button" class="btn btn-sekunder btn-sm" id="btn-reset-pencarian">Tampilkan Semua Menu</button>
+            <button type="button" class="btn btn-aksen btn-sm" id="btn-kosong-ke-request">Buka Halaman Request</button>
+          </div>
+        </div>
+
+        <!-- Bagian Katalog 1: Varian Pempek -->
+        <div id="blok-pempek" class="catalog-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Varian Pempek Palembang</h2>
+              <p class="section-subtitle">Dibuat dari adonan ikan tenggiri dan sagu, sudah termasuk kuah cuko pedas-manis.</p>
+            </div>
+            <span class="section-count" id="jumlah-pempek">6 menu</span>
+          </div>
+          <div class="row g-4" id="daftar-pempek">
+            <!-- Diisi otomatis oleh JS/script.js -->
+          </div>
+        </div>
+
+        <!-- Bagian Katalog 2: Oleh-Oleh Khas Palembang (Kartu Horizontal) -->
+        <div id="blok-oleh-oleh" class="catalog-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Oleh-Oleh Khas Palembang</h2>
+              <p class="section-subtitle">Buah tangan klasik yang praktis dibawa bepergian atau dikirim sebagai hantaran.</p>
+            </div>
+            <span class="section-count" id="jumlah-oleh-oleh">4 menu</span>
+          </div>
+          <div class="row g-4" id="daftar-oleh-oleh">
+            <!-- Diisi otomatis oleh JS/script.js -->
+          </div>
+        </div>
+
+        <p class="catalog-footnote">
+          Catatan: Harga yang tertera merupakan kisaran umum per porsi/kemasan dan dapat dikonfirmasi kembali bersama admin melalui WhatsApp.
+        </p>
+      </section>
+
+      <!-- =========================================
+           BAGIAN 2: REQUEST MENU CUSTOM
+      ========================================== -->
+      <section id="section-request" class="tab-panel d-none" role="tabpanel" aria-labelledby="tab-request">
+        <div class="row g-4 g-xl-5 align-items-start">
+          <div class="col-lg-5">
+            <div class="info-panel">
+              <h1 class="page-title">Request Menu Khusus</h1>
+              <p class="page-lead">
+                Ingin pesan menu khas Palembang lain yang belum ada di halaman Home, seperti Tekwan, Model, Pempek Lenggang, Pempek Panggang, atau paket hampers besar?
+              </p>
+              <div class="info-list">
+                <div class="info-item">
+                  <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                  <div>
+                    <strong>Langsung ke WhatsApp Admin</strong>
+                    <p class="mb-0 small">Formulir akan menyusun pesan otomatis dan mengarahkan Anda ke WhatsApp 0831-1747-2113.</p>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <i class="bi bi-box-seam" aria-hidden="true"></i>
+                  <div>
+                    <strong>Bisa Request Kemasan Vakum</strong>
+                    <p class="mb-0 small">Tulis di kolom catatan bila pesanan ingin dikemas vakum untuk perjalanan luar kota.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="content-card">
+              <h2 class="card-heading">Formulir Request Menu</h2>
+              <p class="small text-muted-custom mb-4">Lengkapi detail di bawah ini agar admin lebih cepat menyiapkan estimasi harga dan ketersediaan.</p>
+
+              <!-- Alert Validasi Error -->
+              <div id="alert-request-error" class="alert alert-danger d-none" role="alert">
+                Mohon lengkapi nama pemesan, nama menu yang diminta, dan jumlah porsi sebelum mengirim ke WhatsApp.
+              </div>
+
+              <!-- Alert Sukses -->
+              <div id="alert-request-sukses" class="alert alert-success d-none" role="status">
+                Format pesan request sudah disiapkan dan WhatsApp telah dibuka di tab baru.
+              </div>
+
+              <form id="form-request-menu" novalidate>
+                <div class="mb-3">
+                  <label for="req-nama" class="form-label">Nama Anda <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="req-nama" placeholder="Nama lengkap Anda" required>
+                  <div class="invalid-feedback">Nama Anda wajib diisi.</div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-8">
+                    <label for="req-menu" class="form-label">Menu yang Diminta <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="req-menu" placeholder="Misal: Tekwan 5 porsi / Pempek Panggang" required>
+                    <div class="invalid-feedback">Tuliskan nama menu yang ingin dipesan.</div>
+                  </div>
+                  <div class="col-sm-4">
+                    <label for="req-jumlah" class="form-label">Jumlah / Porsi <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="req-jumlah" min="1" value="1" required>
+                    <div class="invalid-feedback">Minimal 1 porsi.</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="req-tanggal" class="form-label">Perkiraan Tanggal Dibutuhkan (Opsional)</label>
+                  <input type="date" class="form-control" id="req-tanggal">
+                </div>
+
+                <div class="mb-4">
+                  <label for="req-catatan" class="form-label">Catatan Tambahan (Opsional)</label>
+                  <textarea class="form-control" id="req-catatan" rows="3" placeholder="Contoh: Cuko pedas terpisah, kemasan vakum beku"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-aksen w-100 btn-lg-touch">
+                  <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+                  Kirim Request via WhatsApp
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           BAGIAN 3: LOCATION (Toko Fisik Lubuklinggau)
+      ========================================== -->
+      <section id="section-location" class="tab-panel d-none" role="tabpanel" aria-labelledby="tab-location">
+        <div class="row g-4 g-xl-5 align-items-stretch">
+          <div class="col-lg-5 d-flex">
+            <div class="content-card w-100 d-flex flex-column justify-content-between">
+              <div>
+                <h1 class="page-title">Lokasi Toko Fisik</h1>
+                <p class="page-lead mb-4">Kunjungi langsung gerai Pempek Selam Wong Kito untuk makan di tempat atau ambil pesanan oleh-oleh.</p>
+
+                <dl class="location-details">
+                  <div class="location-row">
+                    <dt><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Alamat Gerai</dt>
+                    <dd>Depan Masjid Agung As-Salam, Jl. Garuda, Pasar Pemiri, Lubuklinggau Barat II, Kota Lubuklinggau, Sumatera Selatan</dd>
+                  </div>
+                  <div class="location-row">
+                    <dt><i class="bi bi-clock me-2" aria-hidden="true"></i>Jam Operasional</dt>
+                    <dd>Hubungi WhatsApp untuk konfirmasi jam buka dan stok menu hari ini.</dd>
+                  </div>
+                  <div class="location-row">
+                    <dt><i class="bi bi-whatsapp me-2" aria-hidden="true"></i>WhatsApp Pemesanan</dt>
+                    <dd>0831-1747-2113 (+62 831-1747-2113)</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="d-grid gap-2 mt-4">
+                <a
+                  href="https://wa.me/6283117472113?text=Halo%20Pempek%20Selam%20Wong%20Kito%2C%20saya%20ingin%20tanya%20patokan%20lokasi%20di%20Depan%20Masjid%20Agung%20Lubuklinggau."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-aksen btn-lg-touch"
+                >
+                  <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+                  Tanya Patokan Lokasi di WhatsApp
+                </a>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Masjid+Agung+As-Salam+Lubuklinggau"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sekunder btn-lg-touch"
+                >
+                  <i class="bi bi-map me-2" aria-hidden="true"></i>
+                  Buka di Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 d-flex">
+            <div class="map-card w-100">
+              <div class="map-header">
+                <span class="fw-semibold">Peta Lokasi: Depan Masjid Agung, Lubuklinggau</span>
+                <span class="small text-muted-custom">Jl. Garuda, Pasar Pemiri, Lubuklinggau</span>
+              </div>
+              <!-- src dimuat saat tab Location dibuka agar peta tampil penuh tanpa terpotong -->
+              <iframe
+                id="iframe-peta-lokasi"
+                title="Peta lokasi Pempek Selam Wong Kito di Depan Masjid Agung As-Salam Lubuklinggau"
+                class="map-frame"
+                data-src="https://www.openstreetmap.org/export/embed.html?bbox=102.8520%2C-3.3030%2C102.8685%2C-3.2905&layer=mapnik&marker=-3.29684%2C102.86027"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Menu Glass iOS Mengambang di Bawah: Home, Request, Location (Elemen Kaca 2) -->
+  <nav class="menu-glass-dock" aria-label="Menu navigasi halaman">
+    <div class="menu-glass" role="tablist">
+      <button
+        type="button"
+        class="menu-glass-btn active"
+        id="tab-home"
+        role="tab"
+        aria-selected="true"
+        aria-controls="section-home"
+        data-tab="home"
+      >
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Home</span>
+      </button>
+
+      <button
+        type="button"
+        class="menu-glass-btn"
+        id="tab-request"
+        role="tab"
+        aria-selected="false"
+        aria-controls="section-request"
+        data-tab="request"
+      >
+        <i class="bi bi-pencil-square" aria-hidden="true"></i>
+        <span>Request</span>
+      </button>
+
+      <button
+        type="button"
+        class="menu-glass-btn"
+        id="tab-location"
+        role="tab"
+        aria-selected="false"
+        aria-controls="section-location"
+        data-tab="location"
+      >
+        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+        <span>Location</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================
+       OFFCANVAS KERANJANG BELANJA
+  ========================================== -->
+  <div class="offcanvas offcanvas-end keranjang-drawer" tabindex="-1" id="offcanvasKeranjang" aria-labelledby="judulKeranjang">
+    <div class="offcanvas-header">
+      <div>
+        <h2 class="offcanvas-title h5 mb-0" id="judulKeranjang">Keranjang Pesanan</h2>
+        <p class="small text-muted-custom mb-0" id="ringkasan-jumlah-item">0 item dipilih</p>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup keranjang"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column">
+      <!-- Empty State Keranjang -->
+      <div id="keranjang-kosong" class="empty-cart text-center my-auto py-4">
+        <i class="bi bi-bag empty-cart-icon" aria-hidden="true"></i>
+        <h3 class="h6 mt-3 mb-1">Keranjang masih kosong</h3>
+        <p class="small text-muted-custom mb-3">Pilih pempek atau oleh-oleh khas Palembang di halaman Home untuk mulai memesan.</p>
+        <button type="button" class="btn btn-aksen btn-sm" id="btn-keranjang-ke-home">Lihat Menu di Home</button>
+      </div>
+
+      <!-- Daftar Item Keranjang -->
+      <div id="keranjang-berisi" class="d-none flex-column flex-grow-1">
+        <div id="daftar-item-keranjang" class="cart-list">
+          <!-- Diisi otomatis oleh JS/script.js -->
+        </div>
+
+        <div class="cart-notes mt-3 pt-3 border-top">
+          <div class="mb-2">
+            <label for="checkout-nama" class="form-label small mb-1">Nama Pemesan (Opsional)</label>
+            <input type="text" id="checkout-nama" class="form-control form-control-sm" placeholder="Nama Anda">
+          </div>
+          <div>
+            <label for="checkout-catatan" class="form-label small mb-1">Catatan Pesanan (Opsional)</label>
+            <input type="text" id="checkout-catatan" class="form-control form-control-sm" placeholder="Contoh: Cuko pedas, goreng setengah matang">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Keranjang: Total & Tombol Payment WhatsApp -->
+    <div class="offcanvas-footer keranjang-footer d-none" id="footer-keranjang">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="fw-medium">Total Pembayaran</span>
+        <strong class="total-harga" id="total-harga-keranjang">Rp 0</strong>
+      </div>
+      <div class="d-grid gap-2">
+        <button type="button" class="btn btn-aksen btn-lg-touch" id="btn-bayar-wa">
+          <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+          Bayar &amp; Pesan via WhatsApp
+        </button>
+        <button type="button" class="btn btn-sekunder btn-sm" id="btn-kosongkan-keranjang">
+          Kosongkan Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan (Posisi Atas Kanan agar Tidak Menutup Dock Bawah atau Tombol Bayar) -->
+  <div class="toast-container position-fixed toast-pos-atas p-3">
+    <div id="toastKeranjang" class="toast toast-wong-kito" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex align-items-center">
+        <div class="toast-body" id="pesan-toast">Produk ditambahkan ke keranjang.</div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup notifikasi"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JavaScript -->
+  <script src="JS/script.js"></script>
+</body>
+</html>
