@@ -1,0 +1,966 @@
+/* =========================================================
+   Pempek Selam Wong Kito (WONG KITO)
+   Tema: Warm Palembang Heritage + iOS Liquid Glass Chrome
+   ========================================================= */
+
+:root {
+  /* Palet Utama: 2 Warna Dasar + 1 Aksen Songket Amber */
+  --warna-latar: #F6F1E9;
+  --warna-permukaan: #FFFFFF;
+  --warna-permukaan-lembut: #EFE7DB;
+  --warna-teks: #261811;
+  --warna-teks-sekunder: #574439;
+  --warna-aksen: #9E4F10;
+  --warna-aksen-hover: #7F3E0B;
+  --warna-garis: rgba(38, 24, 17, 0.12);
+
+  /* Variabel Liquid Glass (Navbar Atas & Dock Menu Bawah) */
+  --kaca-bg: rgba(255, 252, 247, 0.64);
+  --kaca-border: rgba(255, 255, 255, 0.82);
+  --kaca-shadow:
+    0 12px 32px rgba(38, 24, 17, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(38, 24, 17, 0.06);
+
+  /* Skala Radius (Tombol & Search: Kapsul Bulat sesuai Arahan Pemilik) */
+  --radius-panel: 22px;
+  --radius-kartu: 18px;
+  --radius-input: 16px;
+  --radius-kapsul: 999px;
+
+  /* Tipografi */
+  --font-judul: 'Fraunces', Georgia, serif;
+  --font-utama: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Dasar Halaman */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-utama);
+  color: var(--warna-teks);
+  background-color: var(--warna-latar);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(184, 107, 25, 0.14), transparent 38%),
+    radial-gradient(circle at 88% 4%, rgba(212, 163, 115, 0.22), transparent 38%);
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .brand-title {
+  font-family: var(--font-judul);
+  color: var(--warna-teks);
+}
+
+.text-muted-custom {
+  color: var(--warna-teks-sekunder);
+}
+
+/* Aksesibilitas Keyboard & Skip Link */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--warna-teks);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: var(--radius-kapsul);
+  z-index: 2000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--warna-aksen);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   1. NAVBAR FULL LAYAR LIQUID GLASS (Elemen Kaca 1)
+   ========================================================= */
+.navbar-glass {
+  width: 100%;
+  background: var(--kaca-bg);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border-bottom: 1px solid var(--kaca-border);
+  box-shadow:
+    0 4px 20px rgba(38, 24, 17, 0.06),
+    inset 0 -1px 0 rgba(38, 24, 17, 0.06);
+  padding: 12px 0;
+  z-index: 1020;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--warna-teks);
+  min-height: 44px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(38, 24, 17, 0.14);
+  background: #FAF7F2;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand-subtitle {
+  font-size: 0.78rem;
+  color: var(--warna-teks-sekunder);
+  font-weight: 500;
+}
+
+/* Tombol Keranjang: Ikon Saja & Bulat Glass */
+.btn-keranjang-glass {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 6px 18px rgba(38, 24, 17, 0.10),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(38, 24, 17, 0.08);
+  color: var(--warna-teks);
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-keranjang-glass:hover,
+.btn-keranjang-glass:focus-visible {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--warna-aksen);
+  border-color: rgba(158, 79, 16, 0.32);
+}
+
+.badge-jumlah {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--warna-aksen);
+  color: #FFFFFF;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-kapsul);
+  border: 2px solid #FAF7F2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* =========================================================
+   2. MENU GLASS MENGAMBANG DI BAWAH (Elemen Kaca 2)
+   ========================================================= */
+.menu-glass-dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1030;
+  max-width: calc(100vw - 24px);
+}
+
+.menu-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  background: var(--kaca-bg);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid var(--kaca-border);
+  border-radius: var(--radius-kapsul);
+  box-shadow: var(--kaca-shadow);
+}
+
+.menu-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 30px;
+  border: none;
+  border-radius: var(--radius-kapsul);
+  background: transparent;
+  color: var(--warna-teks-sekunder);
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-glass-btn:hover {
+  color: var(--warna-teks);
+  background-color: rgba(255, 255, 255, 0.58);
+}
+
+.menu-glass-btn.active {
+  background-color: #FFFFFF;
+  color: var(--warna-teks);
+  box-shadow: 0 4px 12px rgba(38, 24, 17, 0.12);
+}
+
+/* =========================================================
+   3. KONTEN UTAMA & TOMBOL KAPSUL BULAT
+   ========================================================= */
+.main-content {
+  padding-top: 28px;
+  /* Ruang bawah ekstra agar konten tidak tertutup Menu Glass yang mengambang di bawah */
+  padding-bottom: 120px;
+}
+
+.btn-aksen {
+  background-color: var(--warna-aksen);
+  color: #FFFFFF;
+  border: 1px solid var(--warna-aksen);
+  border-radius: var(--radius-kapsul);
+  font-weight: 600;
+  padding: 10px 22px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-aksen:hover,
+.btn-aksen:focus-visible {
+  background-color: var(--warna-aksen-hover);
+  border-color: var(--warna-aksen-hover);
+  color: #FFFFFF;
+}
+
+.btn-sekunder {
+  background-color: var(--warna-permukaan);
+  color: var(--warna-teks);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-kapsul);
+  font-weight: 600;
+  padding: 10px 22px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-sekunder:hover,
+.btn-sekunder:focus-visible {
+  background-color: var(--warna-permukaan-lembut);
+  border-color: rgba(38, 24, 17, 0.28);
+  color: var(--warna-teks);
+}
+
+.btn-lg-touch {
+  min-height: 48px;
+  padding: 12px 24px;
+}
+
+/* =========================================================
+   4. HERO SECTION
+   ========================================================= */
+.hero-box {
+  padding: 8px 0 38px;
+  border-bottom: 1px solid var(--warna-garis);
+  margin-bottom: 32px;
+}
+
+.hero-origin {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--warna-aksen);
+  margin-bottom: 10px;
+}
+
+.hero-heading {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.15;
+  font-weight: 700;
+  margin-bottom: 16px;
+  max-width: 24ch;
+}
+
+.hero-desc {
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--warna-teks-sekunder);
+  margin-bottom: 24px;
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-showcase {
+  background-color: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(38, 24, 17, 0.07);
+}
+
+.hero-showcase-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-showcase-footer {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hero-showcase-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.hero-showcase-meta {
+  font-size: 0.86rem;
+  color: var(--warna-teks-sekunder);
+  margin-bottom: 0;
+}
+
+.hero-showcase-price {
+  font-weight: 700;
+  color: var(--warna-aksen);
+  font-size: 1.08rem;
+}
+
+/* =========================================================
+   5. FILTER & PENCARIAN KAPSUL + KATALOG PRODUK
+   ========================================================= */
+.catalog-toolbar {
+  margin-bottom: 30px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-filter {
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: var(--radius-kapsul);
+  border: 1px solid var(--warna-garis);
+  background-color: var(--warna-permukaan);
+  color: var(--warna-teks-sekunder);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-filter:hover {
+  border-color: rgba(38, 24, 17, 0.3);
+  color: var(--warna-teks);
+}
+
+.btn-filter.active {
+  background-color: var(--warna-teks);
+  border-color: var(--warna-teks);
+  color: #FFFFFF;
+}
+
+/* Kotak Pencarian Bulat Memanjang (Kapsul) */
+.search-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-kapsul);
+  padding: 0 18px;
+  min-height: 46px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-pill:focus-within {
+  border-color: var(--warna-aksen);
+  box-shadow: 0 0 0 3px rgba(158, 79, 16, 0.16);
+}
+
+.search-pill-icon {
+  color: var(--warna-teks-sekunder);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.search-pill-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--warna-teks);
+  font-size: 0.94rem;
+  padding: 8px 0;
+}
+
+.search-pill-input:focus {
+  outline: none;
+}
+
+.catalog-section {
+  margin-bottom: 46px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--warna-teks-sekunder);
+  margin-bottom: 0;
+}
+
+.section-count {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--warna-teks-sekunder);
+  white-space: nowrap;
+}
+
+/* Kartu Pempek (Vertikal) */
+.product-card {
+  background-color: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-kartu);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease;
+}
+
+.product-card:hover {
+  border-color: rgba(158, 79, 16, 0.38);
+}
+
+.product-img-wrap {
+  background-color: var(--warna-permukaan-lembut);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-title {
+  font-family: var(--font-judul);
+  font-size: 1.14rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.product-desc {
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--warna-teks-sekunder);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.product-price {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--warna-aksen);
+}
+
+.product-unit {
+  font-size: 0.82rem;
+  color: var(--warna-teks-sekunder);
+}
+
+/* Kartu Oleh-Oleh (Horizontal untuk Variasi Komposisi) */
+.product-card-horizontal {
+  background-color: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-kartu);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  transition: border-color 0.2s ease;
+}
+
+.product-card-horizontal:hover {
+  border-color: rgba(158, 79, 16, 0.38);
+}
+
+.product-card-horizontal .product-img-wrap {
+  width: 40%;
+  min-width: 170px;
+  aspect-ratio: auto;
+  flex-shrink: 0;
+}
+
+.product-card-horizontal .product-body {
+  padding: 18px 20px;
+}
+
+/* Kontrol Jumlah (+/-) Kapsul Bulat di Kartu */
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-kapsul);
+  background-color: var(--warna-latar);
+  padding: 2px;
+  width: 100%;
+}
+
+.qty-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--warna-permukaan);
+  color: var(--warna-teks);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.qty-btn:hover {
+  background-color: var(--warna-permukaan-lembut);
+}
+
+.qty-value {
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.catalog-footnote {
+  font-size: 0.84rem;
+  color: var(--warna-teks-sekunder);
+  margin-top: 8px;
+}
+
+/* Kotak State (Loading, Error, Kosong) */
+.state-box {
+  background-color: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-kartu);
+  padding: 32px 20px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.state-error {
+  border-color: rgba(180, 35, 24, 0.35);
+}
+
+/* =========================================================
+   6. HALAMAN REQUEST & LOCATION
+   ========================================================= */
+.page-title {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.page-lead {
+  color: var(--warna-teks-sekunder);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.info-panel {
+  padding: 6px 0;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background-color: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-kartu);
+}
+
+.info-item i {
+  font-size: 1.25rem;
+  color: var(--warna-aksen);
+  margin-top: 2px;
+}
+
+.content-card {
+  background-color: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-panel);
+  padding: 26px;
+}
+
+.card-heading {
+  font-size: 1.38rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--warna-teks);
+}
+
+.form-control {
+  border-radius: var(--radius-input);
+  border-color: var(--warna-garis);
+  padding: 10px 16px;
+  min-height: 44px;
+  color: var(--warna-teks);
+}
+
+.form-control:focus {
+  border-color: var(--warna-aksen);
+  box-shadow: 0 0 0 3px rgba(158, 79, 16, 0.16);
+}
+
+/* Location Details */
+.location-details {
+  margin-bottom: 0;
+}
+
+.location-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.location-row:last-child {
+  border-bottom: none;
+}
+
+.location-row dt {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--warna-aksen);
+  margin-bottom: 4px;
+}
+
+.location-row dd {
+  margin-bottom: 0;
+  font-size: 0.96rem;
+  color: var(--warna-teks);
+}
+
+.map-card {
+  background-color: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+}
+
+.map-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--warna-garis);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.map-frame {
+  width: 100%;
+  flex: 1;
+  min-height: 360px;
+  border: 0;
+}
+
+/* =========================================================
+   7. OFFCANVAS KERANJANG & TOAST
+   ========================================================= */
+.keranjang-drawer {
+  background-color: var(--warna-permukaan);
+  color: var(--warna-teks);
+  width: min(440px, 100vw) !important;
+}
+
+.keranjang-drawer .offcanvas-header {
+  border-bottom: 1px solid var(--warna-garis);
+  padding: 18px 20px;
+}
+
+.empty-cart-icon {
+  font-size: 2.4rem;
+  color: var(--warna-teks-sekunder);
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-kartu);
+  background-color: var(--warna-latar);
+}
+
+.cart-item-img {
+  width: 66px;
+  height: 66px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.cart-item-price {
+  font-size: 0.84rem;
+  color: var(--warna-teks-sekunder);
+  margin-bottom: 10px;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cart-qty-mini {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--radius-kapsul);
+  background-color: var(--warna-permukaan);
+  padding: 2px;
+}
+
+.cart-qty-mini button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--warna-teks);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-qty-mini button:hover {
+  background-color: var(--warna-permukaan-lembut);
+}
+
+.cart-qty-mini span {
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.btn-hapus-item {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(158, 42, 43, 0.22);
+  background: var(--warna-permukaan);
+  color: #9E2A2B;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-hapus-item:hover {
+  background-color: rgba(158, 42, 43, 0.1);
+}
+
+.keranjang-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--warna-garis);
+  background-color: var(--warna-permukaan);
+}
+
+.total-harga {
+  font-size: 1.25rem;
+  color: var(--warna-aksen);
+}
+
+.toast-pos-atas {
+  top: 76px;
+  right: 0;
+  z-index: 1060;
+}
+
+.toast-wong-kito {
+  background-color: var(--warna-teks);
+  color: #FFFFFF;
+  border-radius: var(--radius-kapsul);
+  padding: 2px 10px;
+}
+
+.toast-wong-kito .btn-close {
+  filter: invert(1);
+}
+
+/* =========================================================
+   8. RESPONSIF MOBILE
+   ========================================================= */
+@media (max-width: 767.98px) {
+  /* Menu Glass di mobile: tetap mengambang kapsul, diperpanjang pas selebar layar mobile */
+  .menu-glass-dock {
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100vw - 20px);
+    max-width: 520px;
+  }
+
+  .menu-glass {
+    width: 100%;
+    border-radius: var(--radius-kapsul);
+    padding: 6px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .menu-glass-btn {
+    flex: 1;
+    min-height: 48px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    gap: 7px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .brand-subtitle {
+    display: none;
+  }
+
+  .hero-showcase-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-showcase-footer .text-end {
+    text-align: left !important;
+    width: 100%;
+  }
+
+  .hero-showcase-footer .btn {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+
+  .product-card-horizontal {
+    flex-direction: column;
+  }
+
+  .product-card-horizontal .product-img-wrap {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .content-card {
+    padding: 20px;
+  }
+}
